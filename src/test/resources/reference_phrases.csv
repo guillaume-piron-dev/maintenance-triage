@@ -1,0 +1,21 @@
+language;text;category;urgency;unit
+FR;clim en panne au mobil-home 7;HVAC;NORMAL;7
+FR;il manque une chaise sur la terrasse;FURNITURE;LOW;
+FR;fuite d'eau sous le lavabo de la chambre 21;PLUMBING;HIGH;21
+FR;plus d'électricité dans le chalet 3;ELECTRICITY;HIGH;3
+FR;la serrure de la 14 est bloquée, le client ne peut pas entrer;LOCKS;HIGH;14
+FR;ampoule grillée dans la salle de bain de la 8;ELECTRICITY;LOW;8
+FR;le chauffage ne fonctionne pas dans la chambre 30;HVAC;NORMAL;30
+FR;taches sur la moquette du couloir;CLEANLINESS;LOW;
+FR;le pied du lit est cassé au mobil-home 12;FURNITURE;NORMAL;12
+FR;odeur de gaz près de l'emplacement 55;OTHER;HIGH;55
+ES;la ducha de la 12 pierde agua;PLUMBING;HIGH;12
+ES;no hay luz en la parcela 42;ELECTRICITY;HIGH;42
+ES;el aire acondicionado de la habitación 5 no enfría;HVAC;NORMAL;5
+ES;la puerta del bungalow 9 no cierra con llave;LOCKS;NORMAL;9
+ES;falta una silla en la terraza;FURNITURE;LOW;
+ES;el inodoro de la 18 está atascado;PLUMBING;NORMAL;18
+ES;el baño de la habitación 27 está sucio;CLEANLINESS;NORMAL;27
+ES;se ha fundido una bombilla en la habitación 3;ELECTRICITY;LOW;3
+ES;la calefacción del bungalow 6 hace mucho ruido;HVAC;LOW;6
+ES;un enchufe echa chispas en la parcela 31;ELECTRICITY;HIGH;31
