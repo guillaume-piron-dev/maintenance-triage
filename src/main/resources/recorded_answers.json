@@ -1,0 +1,222 @@
+[
+  {
+    "text": "clim en panne au mobil-home 7",
+    "answer": {
+      "language": "FR",
+      "category": "HVAC",
+      "urgency": "NORMAL",
+      "unit": "7",
+      "summary_fr": "Climatisation en panne au mobil-home 7",
+      "summary_es": "Aire acondicionado averiado en el mobil-home 7"
+    }
+  },
+  {
+    "text": "il manque une chaise sur la terrasse",
+    "answer": {
+      "language": "FR",
+      "category": "FURNITURE",
+      "urgency": "LOW",
+      "unit": "",
+      "summary_fr": "Chaise manquante sur la terrasse",
+      "summary_es": "Falta una silla en la terraza"
+    }
+  },
+  {
+    "text": "fuite d'eau sous le lavabo de la chambre 21",
+    "answer": {
+      "language": "FR",
+      "category": "PLUMBING",
+      "urgency": "HIGH",
+      "unit": "21",
+      "summary_fr": "Fuite d'eau sous le lavabo de la chambre 21",
+      "summary_es": "Fuga de agua bajo el lavabo de la habitación 21"
+    }
+  },
+  {
+    "text": "plus d'électricité dans le chalet 3",
+    "answer": {
+      "language": "FR",
+      "category": "ELECTRICITY",
+      "urgency": "HIGH",
+      "unit": "3",
+      "summary_fr": "Coupure d'électricité dans le chalet 3",
+      "summary_es": "Corte de electricidad en el chalet 3"
+    }
+  },
+  {
+    "text": "la serrure de la 14 est bloquée, le client ne peut pas entrer",
+    "answer": {
+      "language": "FR",
+      "category": "LOCKS",
+      "urgency": "HIGH",
+      "unit": "14",
+      "summary_fr": "Serrure bloquée au logement 14, client à la porte",
+      "summary_es": "Cerradura bloqueada en el alojamiento 14, el cliente no puede entrar"
+    }
+  },
+  {
+    "text": "ampoule grillée dans la salle de bain de la 8",
+    "answer": {
+      "language": "FR",
+      "category": "ELECTRICITY",
+      "urgency": "LOW",
+      "unit": "8",
+      "summary_fr": "Ampoule grillée dans la salle de bain du logement 8",
+      "summary_es": "Bombilla fundida en el baño del alojamiento 8"
+    }
+  },
+  {
+    "text": "le chauffage ne fonctionne pas dans la chambre 30",
+    "answer": {
+      "language": "FR",
+      "category": "HVAC",
+      "urgency": "NORMAL",
+      "unit": "30",
+      "summary_fr": "Chauffage en panne dans la chambre 30",
+      "summary_es": "Calefacción averiada en la habitación 30"
+    }
+  },
+  {
+    "text": "taches sur la moquette du couloir",
+    "answer": {
+      "language": "FR",
+      "category": "CLEANLINESS",
+      "urgency": "LOW",
+      "unit": "",
+      "summary_fr": "Taches sur la moquette du couloir",
+      "summary_es": "Manchas en la moqueta del pasillo"
+    }
+  },
+  {
+    "text": "le pied du lit est cassé au mobil-home 12",
+    "answer": {
+      "language": "FR",
+      "category": "FURNITURE",
+      "urgency": "NORMAL",
+      "unit": "12",
+      "summary_fr": "Pied de lit cassé au mobil-home 12",
+      "summary_es": "Pata de la cama rota en el mobil-home 12"
+    }
+  },
+  {
+    "text": "odeur de gaz près de l'emplacement 55",
+    "answer": {
+      "language": "FR",
+      "category": "OTHER",
+      "urgency": "HIGH",
+      "unit": "55",
+      "summary_fr": "Odeur de gaz près de l'emplacement 55",
+      "summary_es": "Olor a gas cerca de la parcela 55"
+    }
+  },
+  {
+    "text": "la ducha de la 12 pierde agua",
+    "answer": {
+      "language": "ES",
+      "category": "PLUMBING",
+      "urgency": "HIGH",
+      "unit": "12",
+      "summary_fr": "Fuite à la douche du logement 12",
+      "summary_es": "Fuga en la ducha del alojamiento 12"
+    }
+  },
+  {
+    "text": "no hay luz en la parcela 42",
+    "answer": {
+      "language": "ES",
+      "category": "ELECTRICITY",
+      "urgency": "HIGH",
+      "unit": "42",
+      "summary_fr": "Coupure d'électricité à l'emplacement 42",
+      "summary_es": "Corte de luz en la parcela 42"
+    }
+  },
+  {
+    "text": "el aire acondicionado de la habitación 5 no enfría",
+    "answer": {
+      "language": "ES",
+      "category": "HVAC",
+      "urgency": "NORMAL",
+      "unit": "5",
+      "summary_fr": "La climatisation de la chambre 5 ne refroidit pas",
+      "summary_es": "El aire acondicionado de la habitación 5 no enfría"
+    }
+  },
+  {
+    "text": "la puerta del bungalow 9 no cierra con llave",
+    "answer": {
+      "language": "ES",
+      "category": "LOCKS",
+      "urgency": "NORMAL",
+      "unit": "9",
+      "summary_fr": "La porte du bungalow 9 ne ferme pas à clé",
+      "summary_es": "La puerta del bungalow 9 no cierra con llave"
+    }
+  },
+  {
+    "text": "falta una silla en la terraza",
+    "answer": {
+      "language": "ES",
+      "category": "FURNITURE",
+      "urgency": "LOW",
+      "unit": "",
+      "summary_fr": "Chaise manquante sur la terrasse",
+      "summary_es": "Falta una silla en la terraza"
+    }
+  },
+  {
+    "text": "el inodoro de la 18 está atascado",
+    "answer": {
+      "language": "ES",
+      "category": "PLUMBING",
+      "urgency": "NORMAL",
+      "unit": "18",
+      "summary_fr": "Toilettes bouchées au logement 18",
+      "summary_es": "Inodoro atascado en el alojamiento 18"
+    }
+  },
+  {
+    "text": "el baño de la habitación 27 está sucio",
+    "answer": {
+      "language": "ES",
+      "category": "CLEANLINESS",
+      "urgency": "NORMAL",
+      "unit": "27",
+      "summary_fr": "Salle de bain sale dans la chambre 27",
+      "summary_es": "Baño sucio en la habitación 27"
+    }
+  },
+  {
+    "text": "se ha fundido una bombilla en la habitación 3",
+    "answer": {
+      "language": "ES",
+      "category": "ELECTRICITY",
+      "urgency": "LOW",
+      "unit": "3",
+      "summary_fr": "Ampoule grillée dans la chambre 3",
+      "summary_es": "Bombilla fundida en la habitación 3"
+    }
+  },
+  {
+    "text": "la calefacción del bungalow 6 hace mucho ruido",
+    "answer": {
+      "language": "ES",
+      "category": "HVAC",
+      "urgency": "LOW",
+      "unit": "6",
+      "summary_fr": "Chauffage bruyant dans le bungalow 6",
+      "summary_es": "La calefacción del bungalow 6 hace mucho ruido"
+    }
+  },
+  {
+    "text": "un enchufe echa chispas en la parcela 31",
+    "answer": {
+      "language": "ES",
+      "category": "ELECTRICITY",
+      "urgency": "HIGH",
+      "unit": "31",
+      "summary_fr": "Prise électrique qui fait des étincelles à l'emplacement 31",
+      "summary_es": "Un enchufe echa chispas en la parcela 31"
+    }
+  }
+]
