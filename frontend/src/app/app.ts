@@ -67,6 +67,16 @@ export class App {
     return this.language() === 'fr' ? ticket.summaryFr : ticket.summaryEs;
   }
 
+  /** R7: "to check" is a question for the manager, so it disappears once the manager has decided. */
+  protected showReviewFlag(ticket: Ticket): boolean {
+    return ticket.needsReview && ticket.status === 'PROPOSED';
+  }
+
+  /** R5: a validated ticket without a unit still needs one; a rejected ticket needs nothing. */
+  protected showIncompleteFlag(ticket: Ticket): boolean {
+    return ticket.incomplete && ticket.status !== 'REJECTED';
+  }
+
   /** True when the manager changed what the agent had proposed. */
   protected wasCorrected(ticket: Ticket): boolean {
     return (

@@ -139,6 +139,10 @@ textarea {
   color: var(--muted);
 }
 
+.hint span:last-child {
+  white-space: nowrap;
+}
+
 .hint .over {
   color: var(--high);
   font-weight: 600;
@@ -287,6 +291,10 @@ textarea {
   margin: 0;
   font-size: 0.85rem;
   color: var(--text-soft);
+}
+
+.original .quote {
+  font-style: italic;
 }
 
 .original .tag {

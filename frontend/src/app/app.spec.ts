@@ -177,6 +177,25 @@ describe('App', () => {
     expect(all('incomplete').length).toBe(1);
   });
 
+  it('r7_stops asking to check a ticket once the manager has decided', async () => {
+    await start([
+      ticket({ id: 1, status: 'VALIDATED', needsReview: true }),
+      ticket({ id: 2, status: 'REJECTED', incomplete: true, unit: '' }),
+      ticket({ id: 3, status: 'VALIDATED', incomplete: true, unit: '' }),
+    ]);
+
+    expect(all('needs-review').length).toBe(0);
+    expect(all('incomplete').length).toBe(1);
+  });
+
+  it('writes the agent label with the punctuation of each language', async () => {
+    await start([ticket({ status: 'VALIDATED', urgency: 'NORMAL' })]);
+    expect(one('proposed').textContent).toMatch(/agent\u00a0:/);
+
+    await click('language-es');
+    expect(one('proposed').textContent).toMatch(/agente: /);
+  });
+
   it('switches the whole screen between French and Spanish', async () => {
     await start();
     expect(one('send').textContent).toContain('Envoyer');

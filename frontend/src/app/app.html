@@ -61,12 +61,12 @@
             <div><dt>{{ t('unit') }}</dt><dd>{{ ticket.unit || t('noUnit') }}</dd></div>
           </dl>
 
-          @if (ticket.needsReview || ticket.incomplete) {
+          @if (showReviewFlag(ticket) || showIncompleteFlag(ticket)) {
             <p class="flags">
-              @if (ticket.needsReview) {
+              @if (showReviewFlag(ticket)) {
                 <span class="flag review" data-testid="needs-review">{{ t('needsReview') }}</span>
               }
-              @if (ticket.incomplete) {
+              @if (showIncompleteFlag(ticket)) {
                 <span class="flag incomplete" data-testid="incomplete">{{ t('incomplete') }}</span>
               }
             </p>
@@ -74,12 +74,12 @@
 
           <p class="original">
             <span class="tag">{{ t('original') }}@if (ticket.language) { · {{ ticket.language }}}</span>
-            « {{ ticket.reportText }} »
+            <span class="quote">{{ ticket.reportText }}</span>
           </p>
 
           @if (ticket.status !== 'PROPOSED' && wasCorrected(ticket)) {
             <p class="proposed" data-testid="proposed">
-              {{ t('proposedByAgent') }} :
+              {{ t('proposedByAgent') }}
               {{ labels().category[ticket.proposed.category] }} ·
               {{ labels().urgency[ticket.proposed.urgency] }} ·
               {{ ticket.proposed.unit || t('noUnit') }}

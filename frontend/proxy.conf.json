@@ -1,0 +1,10 @@
+{
+  "/signalements": {
+    "target": "http://localhost:8085",
+    "secure": false
+  },
+  "/tickets": {
+    "target": "http://localhost:8085",
+    "secure": false
+  }
+}
