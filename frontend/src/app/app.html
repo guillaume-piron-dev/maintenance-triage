@@ -1,0 +1,133 @@
+<header class="top">
+  <div>
+    <h1>{{ t('title') }}</h1>
+    <p class="subtitle">{{ t('subtitle') }}</p>
+  </div>
+  <div class="language" role="group" [attr.aria-label]="t('language')">
+    <button type="button" data-testid="language-fr" [class.on]="language() === 'fr'" [attr.aria-pressed]="language() === 'fr'" (click)="language.set('fr')">FR</button>
+    <button type="button" data-testid="language-es" [class.on]="language() === 'es'" [attr.aria-pressed]="language() === 'es'" (click)="language.set('es')">ES</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel report" aria-labelledby="new-report">
+    <h2 id="new-report">{{ t('newReport') }}</h2>
+    <label for="report-text">{{ t('reportLabel') }}</label>
+    <textarea
+      id="report-text"
+      data-testid="report"
+      rows="5"
+      [placeholder]="t('reportPlaceholder')"
+      [value]="report()"
+      (input)="onReportInput($event)"
+      (keydown.control.enter)="send()"
+    ></textarea>
+    <div class="hint">
+      <span>{{ t('reportHint') }}</span>
+      <span [class.over]="report().trim().length > maxLength">{{ report().trim().length }} / {{ maxLength }}</span>
+    </div>
+    <button type="button" class="primary" data-testid="send" [disabled]="!canSend()" (click)="send()">
+      {{ sending() ? t('sending') : t('send') }}
+    </button>
+  </section>
+
+  <section class="panel tickets" aria-labelledby="tickets-title">
+    <div class="tickets-head">
+      <h2 id="tickets-title">{{ t('tickets') }}</h2>
+      <div class="filters" role="group">
+        @for (each of filters; track each) {
+          <button type="button" [attr.data-testid]="'filter-' + each" [class.on]="filter() === each" (click)="filter.set(each)">
+            {{ filterLabel(each) }}
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (error(); as key) {
+      <p class="error" role="alert" data-testid="error">{{ t(key) }}</p>
+    }
+
+    <ul class="list">
+      @for (ticket of visibleTickets(); track ticket.id) {
+        <li class="ticket" data-testid="ticket" [attr.data-status]="ticket.status" [class]="'ticket urgency-' + ticket.urgency">
+          <div class="ticket-head">
+            <h3>{{ summary(ticket) }}</h3>
+            <span class="status status-{{ ticket.status }}">{{ labels().status[ticket.status] }}</span>
+          </div>
+
+          <dl class="facts">
+            <div><dt>{{ t('category') }}</dt><dd>{{ labels().category[ticket.category] }}</dd></div>
+            <div><dt>{{ t('urgency') }}</dt><dd class="urgency">{{ labels().urgency[ticket.urgency] }}</dd></div>
+            <div><dt>{{ t('unit') }}</dt><dd>{{ ticket.unit || t('noUnit') }}</dd></div>
+          </dl>
+
+          @if (ticket.needsReview || ticket.incomplete) {
+            <p class="flags">
+              @if (ticket.needsReview) {
+                <span class="flag review" data-testid="needs-review">{{ t('needsReview') }}</span>
+              }
+              @if (ticket.incomplete) {
+                <span class="flag incomplete" data-testid="incomplete">{{ t('incomplete') }}</span>
+              }
+            </p>
+          }
+
+          <p class="original">
+            <span class="tag">{{ t('original') }}@if (ticket.language) { · {{ ticket.language }}}</span>
+            « {{ ticket.reportText }} »
+          </p>
+
+          @if (ticket.status !== 'PROPOSED' && wasCorrected(ticket)) {
+            <p class="proposed" data-testid="proposed">
+              {{ t('proposedByAgent') }} :
+              {{ labels().category[ticket.proposed.category] }} ·
+              {{ labels().urgency[ticket.proposed.urgency] }} ·
+              {{ ticket.proposed.unit || t('noUnit') }}
+            </p>
+          }
+
+          @if (ticket.status === 'PROPOSED') {
+            @if (editingId() === ticket.id) {
+              <div class="correction">
+                <label>
+                  {{ t('category') }}
+                  <select data-testid="correct-category" (change)="onDraftCategory($event)">
+                    @for (category of categories; track category) {
+                      <option [value]="category" [selected]="category === draftCategory()">{{ labels().category[category] }}</option>
+                    }
+                  </select>
+                </label>
+                <label>
+                  {{ t('urgency') }}
+                  <select data-testid="correct-urgency" (change)="onDraftUrgency($event)">
+                    @for (urgency of urgencies; track urgency) {
+                      <option [value]="urgency" [selected]="urgency === draftUrgency()">{{ labels().urgency[urgency] }}</option>
+                    }
+                  </select>
+                </label>
+                <label>
+                  {{ t('unit') }}
+                  <input type="text" data-testid="correct-unit" [value]="draftUnit()" (input)="onDraftUnit($event)" />
+                </label>
+                <div class="actions">
+                  <button type="button" class="primary" data-testid="confirm-correction" [disabled]="busyTicketId() === ticket.id" (click)="confirmCorrection(ticket)">
+                    {{ t('confirmCorrection') }}
+                  </button>
+                  <button type="button" data-testid="cancel-correction" (click)="closeCorrection()">{{ t('cancel') }}</button>
+                </div>
+              </div>
+            } @else {
+              <div class="actions">
+                <button type="button" class="primary" data-testid="validate" [disabled]="busyTicketId() === ticket.id" (click)="validate(ticket)">{{ t('validate') }}</button>
+                <button type="button" data-testid="correct" [disabled]="busyTicketId() === ticket.id" (click)="openCorrection(ticket)">{{ t('correct') }}</button>
+                <button type="button" class="danger" data-testid="reject" [disabled]="busyTicketId() === ticket.id" (click)="reject(ticket)">{{ t('reject') }}</button>
+              </div>
+            }
+          }
+        </li>
+      } @empty {
+        <li class="empty">{{ t('empty') }}</li>
+      }
+    </ul>
+  </section>
+</main>

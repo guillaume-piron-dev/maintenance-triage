@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { App } from './app';
-import { ticket } from './triage-api.spec';
+import { ticket } from './ticket.fixture';
 
 /**
  * The screen of the specification (section 7) and the human side of the rules:

@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --page: #f4f5f7;
+  --surface: #ffffff;
+  --line: #dfe2e7;
+  --text: #1d2128;
+  --text-soft: #444a55;
+  --muted: #6c727d;
+  --accent: #1f5fbf;
+  --high: #c0392b;
+  --high-soft: #fbeceb;
+  --normal: #d68910;
+  --low: #8a94a3;
+  --ok: #1e7d4f;
+  --ok-soft: #e6f4ec;
+  --warn: #9a6200;
+  --warn-soft: #fdf2dc;
+  --info: #1f5fbf;
+  --info-soft: #e8f0fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}

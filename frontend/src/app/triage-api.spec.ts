@@ -3,27 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { firstValueFrom } from 'rxjs';
 import { TriageApi } from './triage-api';
-import { Ticket } from './triage';
-
-export function ticket(overrides: Partial<Ticket> = {}): Ticket {
-  return {
-    id: 1,
-    reportText: 'la ducha de la 12 pierde agua',
-    language: 'ES',
-    category: 'PLUMBING',
-    urgency: 'HIGH',
-    unit: '12',
-    summaryFr: 'Fuite à la douche du logement 12',
-    summaryEs: 'Fuga en la ducha del alojamiento 12',
-    status: 'PROPOSED',
-    needsReview: false,
-    incomplete: false,
-    proposed: { category: 'PLUMBING', urgency: 'HIGH', unit: '12' },
-    createdAt: '2026-12-07T10:00:00Z',
-    decidedAt: null,
-    ...overrides,
-  };
-}
+import { ticket } from './ticket.fixture';
 
 /** The three routes of the specification (section 6), called exactly as the API expects them. */
 describe('TriageApi', () => {
