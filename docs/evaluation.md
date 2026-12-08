@@ -1,51 +1,50 @@
 # Evaluation with real local models
 
 Specification, section 8: a real model must classify at least **17 of the 20** reference phrases
-(category, urgency and unit all correct). Measured on 7 December 2026, on the author's workstation,
-with Ollama, temperature 0, one request per phrase.
+(category, urgency and unit all correct). All runs: the author's workstation, Ollama, temperature 0,
+one request per phrase. Raw results: the `evaluation_*.csv` and `reglage_*.csv` files next to the application.
 
-| Instructions | Model | Total | Category | Urgency | Unit | Language |
-| --- | --- | --- | --- | --- | --- | --- |
-| v1 | mistral:latest (7B) | **9 / 20** | 20 | 9 | 19 | 19 |
-| v2 | mistral:latest (7B) | **14 / 20** | 19 | 15 | 20 | 19 |
-| v2 | qwen2.5-coder:7b | **11 / 20** | 19 | 12 | 19 | 15 |
-| v2 | qwen2.5-coder:32b | **10 / 20** | 19 | 15 | 16 | 18 |
+## Final result (specification 0.3, instructions v4) — held-out measurement
 
-Latency once the model is loaded: about one second per report for the 7B models, much longer for the 32B model,
-which only partly fits on the graphics card.
+The 20 reference phrases were **not used** to write or tune the v4 instructions. This is the first clean measurement.
 
-Four of the ten errors of qwen2.5-coder:32b are the unit written with its word ("mobil-home 7" instead of "7").
-The instructions say "the number exactly as written", which allows both readings: the instructions should say
-"the identifier only, without the word room, pitch or mobile home". With that reading, the 32B model would score 14 / 20,
-like mistral. This clarification is a next step; it has not been measured yet.
+| Model | Total | Category | Urgency | Unit |
+| --- | --- | --- | --- | --- |
+| qwen2.5-coder:7b | **13 / 20** | 20 | 13 | 20 |
+| mistral:latest (7B) | **10 / 20** | 20 | 10 | 20 |
 
-## What the first measurement showed
+**The 17 / 20 threshold is not reached.** It has not been lowered.
 
-- Categories and units were almost always right. **Urgency was the problem**: the model rated most reports HIGH.
-- For "odeur de gaz près de l'emplacement 55", the model answered a category that does not exist (`GAS_LEAK`).
-  The parser refused it and the ticket was created as OTHER / NORMAL, marked "to check" (rule R7). The guardrail did its job.
+What the 0.3 changes bought: categories and units are now right on every reference phrase (they were 19 to 20 and 16 to 20
+before). What they did not fix: **urgency**. The small local models tick serious facts too easily
+("unit unusable" for a broken air conditioner, "guests locked out" for a door that does not lock).
 
-## What changed in v2
+## How we got there
 
-Explicit urgency rules, applied in order (HIGH only for safety, active leaks, total power loss or guests locked out;
-LOW for minor or cosmetic problems; NORMAL otherwise; the lower level when in doubt), and an explicit ban on invented categories.
-The rules are written in general terms. **None of the twenty reference phrases was copied into the instructions**,
-so the score is not obtained by showing the model the answers.
+| Date | Instructions | Tuned on | Model | Result |
+| --- | --- | --- | --- | --- |
+| 07/12 | v1: the model chooses the urgency | — | mistral | 9 / 20 (reference) |
+| 07/12 | v2: explicit urgency rules | **written after seeing the v1 errors on the reference phrases** | mistral | 14 / 20 (reference) |
+| 07/12 | v2 | same | qwen2.5-coder:7b / 32b | 11 / 20, 10 / 20 (reference) |
+| 08/12 | v3: facts, urgency computed in code | tuning set | qwen2.5-coder:7b / mistral | 13 / 30, 11 / 30 (tuning set) |
+| 08/12 | v4: categories and facts defined precisely | tuning set | qwen2.5-coder:7b / mistral | 18 / 30, 14 / 30 (tuning set) |
+| 08/12 | v4 | — | qwen2.5-coder:7b / mistral | **13 / 20, 10 / 20 (reference, held out)** |
 
-## Remaining errors with mistral (v2)
+The v2 score of 14 / 20 is **optimistic**: its rules were written after looking at the reference errors.
+That is why specification 0.3 separates a tuning set (`development_phrases.csv`, 30 new phrases) from the
+held-out reference set, and why a test checks that no reference phrase is copied into the instructions.
 
-Mostly urgency, and some of them are debatable: a dirty bathroom (expected NORMAL, got LOW), a noisy heater
-(expected LOW, got NORMAL). The reference labels were written by one person; a second person should label the set
-independently before the threshold is treated as final.
+## What the measurements taught
 
-## Conclusion
+1. **Let the model read, let the code decide.** Asked for an urgency, the model over-rates it. Asked for facts, it does
+   better on categories and units, but still over-ticks serious facts. Either way, the business rule now lives in code
+   (`UrgencyPolicy`), where it is tested and can be changed by the team.
+2. **The guardrails work in real conditions.** Models invented categories (`GAS_LEAK`, `WATER_LEAKING`, `HEATING`) and
+   units with words in front; the parser refused or cleaned them, and nothing was lost.
+3. **7B local models are not enough for urgency.** A human decision on every ticket (rule R8) is not a formality here.
 
-The threshold of 17 / 20 is **not reached** with the models available on this machine. This is why every proposal
-goes through a human decision (rule R8): the model proposes, the manager decides. Next steps:
+## Next steps
 
-1. Clarify the unit in the instructions (identifier only), then measure again.
-2. Have a second person label the reference phrases, and extend the set to about 100 phrases.
-3. Try the company's own model through `ModelClient` (one class to write).
-4. Keep the threshold in the specification; do not lower it to make the test pass.
-
-Raw results: `evaluation_*.csv` next to the delivered application.
+1. Have a second person label both sets independently; some labels are debatable (a dirty bathroom: low or normal?).
+2. Measure a larger model, or the company's model, through `ModelClient` (one class to write), with the same held-out set.
+3. Keep the threshold. Change the model or the method, not the bar.
