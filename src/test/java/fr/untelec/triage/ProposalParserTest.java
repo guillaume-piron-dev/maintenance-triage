@@ -9,23 +9,25 @@ import fr.untelec.triage.domain.Proposal;
 import fr.untelec.triage.domain.Urgency;
 import org.junit.jupiter.api.Test;
 
-/** Rules R2 to R7: what the application accepts from the model, and what it refuses. */
+/** Rules R2 to R7: what the application accepts from the model, and what it refuses (specification 0.3). */
 class ProposalParserTest {
 
     private static final String REPORT = "la ducha de la 12 pierde agua";
 
     private final ProposalParser parser = new ProposalParser();
 
-    private static String answer(String category, String urgency, String unit) {
+    private static final String WATER_LEAKING = "{\"water_leaking\":true,\"broken\":true}";
+
+    private static String answer(String category, String facts, String unit) {
         return """
-                {"language":"es","category":"%s","urgency":"%s","unit":"%s",
+                {"language":"es","category":"%s","unit":"%s","facts":%s,
                  "summary_fr":"Fuite à la douche du logement 12","summary_es":"Fuga en la ducha del alojamiento 12"}
-                """.formatted(category, urgency, unit);
+                """.formatted(category, unit, facts);
     }
 
     @Test
     void validAnswerIsAccepted() {
-        Proposal proposal = parser.parse(answer("PLUMBING", "HIGH", "12"), REPORT);
+        Proposal proposal = parser.parse(answer("PLUMBING", WATER_LEAKING, "12"), REPORT);
 
         assertThat(proposal.language()).isEqualTo(Language.ES);
         assertThat(proposal.category()).isEqualTo(Category.PLUMBING);
@@ -38,7 +40,7 @@ class ProposalParserTest {
 
     @Test
     void answerWrappedInProseIsStillRead() {
-        String wrapped = "Here is the result:\n```json\n" + answer("PLUMBING", "HIGH", "12") + "```";
+        String wrapped = "Here is the result:\n```json\n" + answer("PLUMBING", WATER_LEAKING, "12") + "```";
 
         Proposal proposal = parser.parse(wrapped, REPORT);
 
@@ -59,12 +61,46 @@ class ProposalParserTest {
 
     @Test
     void r7_categoryOutsideTheListBecomesFallback() {
-        assertFallback(parser.parse(answer("GARDENING", "HIGH", "12"), REPORT));
+        assertFallback(parser.parse(answer("GARDENING", WATER_LEAKING, "12"), REPORT));
     }
 
     @Test
-    void r7_urgencyOutsideTheListBecomesFallback() {
-        assertFallback(parser.parse(answer("PLUMBING", "CRITICAL", "12"), REPORT));
+    void r4_theUrgencyComesFromTheFactsNotFromTheModel() {
+        String saysHighButReportsANuisance = """
+                {"language":"es","category":"PLUMBING","unit":"12","urgency":"HIGH","facts":{"nuisance_only":true},
+                 "summary_fr":"Bruit","summary_es":"Ruido"}
+                """;
+
+        assertThat(parser.parse(saysHighButReportsANuisance, REPORT).urgency()).isEqualTo(Urgency.LOW);
+    }
+
+    @Test
+    void r4_aMissingFactCountsAsFalse() {
+        Proposal proposal = parser.parse(answer("PLUMBING", "{\"broken\":true}", "12"), REPORT);
+
+        assertThat(proposal.urgency()).isEqualTo(Urgency.NORMAL);
+        assertThat(proposal.needsReview()).isFalse();
+    }
+
+    @Test
+    void r4_onlyARealTrueCounts() {
+        Proposal proposal = parser.parse(answer("PLUMBING", "{\"danger\":\"maybe\",\"no_power\":1,\"broken\":true}", "12"), REPORT);
+
+        assertThat(proposal.urgency()).isEqualTo(Urgency.NORMAL);
+    }
+
+    @Test
+    void r7_anAnswerWithoutFactsBecomesFallback() {
+        String oldFormat = """
+                {"language":"es","category":"PLUMBING","urgency":"HIGH","unit":"12",
+                 "summary_fr":"Fuite","summary_es":"Fuga"}
+                """;
+        assertFallback(parser.parse(oldFormat, REPORT));
+    }
+
+    @Test
+    void r7_factsThatAreNotAnObjectBecomeFallback() {
+        assertFallback(parser.parse(answer("PLUMBING", "[\"danger\"]", "12"), REPORT));
     }
 
     @Test
@@ -77,7 +113,7 @@ class ProposalParserTest {
 
     @Test
     void r5_unitThatIsNotInTheReportIsDropped() {
-        Proposal proposal = parser.parse(answer("PLUMBING", "HIGH", "99"), REPORT);
+        Proposal proposal = parser.parse(answer("PLUMBING", WATER_LEAKING, "99"), REPORT);
 
         assertThat(proposal.unit()).isEmpty();
         assertThat(proposal.category()).isEqualTo(Category.PLUMBING);
@@ -85,16 +121,38 @@ class ProposalParserTest {
 
     @Test
     void r5_unitMustMatchAWholeNumberOfTheReport() {
-        Proposal proposal = parser.parse(answer("PLUMBING", "HIGH", "1"), REPORT);
+        Proposal proposal = parser.parse(answer("PLUMBING", WATER_LEAKING, "1"), REPORT);
 
         assertThat(proposal.unit()).isEmpty();
+    }
+
+    @Test
+    void r5_theWordInFrontOfTheUnitIsRemoved() {
+        String report = "clim en panne au mobil-home 7";
+
+        assertThat(parser.parse(answer("HVAC", "{\"broken\":true}", "mobil-home 7"), report).unit()).isEqualTo("7");
+        assertThat(parser.parse(answer("HVAC", "{\"broken\":true}", "la 7"), report).unit()).isEqualTo("7");
+    }
+
+    @Test
+    void r5_aPlaceWithoutANumberIsNotAUnit() {
+        String report = "il manque une chaise sur la terrasse";
+
+        assertThat(parser.parse(answer("FURNITURE", "{\"nuisance_only\":true}", "terrasse"), report).unit()).isEmpty();
+    }
+
+    @Test
+    void r5_anIdentifierWithLettersIsKeptWhole() {
+        String report = "fuite dans la chambre A12";
+
+        assertThat(parser.parse(answer("PLUMBING", WATER_LEAKING, "chambre A12"), report).unit()).isEqualTo("A12");
     }
 
     @Test
     void r5_noUnitInTheReportGivesAnEmptyUnit() {
         String report = "il manque une chaise sur la terrasse";
         String noUnit = """
-                {"language":"fr","category":"FURNITURE","urgency":"LOW","unit":"",
+                {"language":"fr","category":"FURNITURE","unit":"","facts":{"nuisance_only":true},
                  "summary_fr":"Chaise manquante sur la terrasse","summary_es":"Falta una silla en la terraza"}
                 """;
 

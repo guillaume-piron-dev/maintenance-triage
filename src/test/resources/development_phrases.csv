@@ -1,0 +1,31 @@
+language;text;category;urgency;unit
+FR;de l'eau coule du plafond de la chambre 15;PLUMBING;HIGH;15
+FR;les piles de la télécommande de la clim du chalet 2 sont vides;HVAC;LOW;2
+FR;les clients du bungalow 11 n'arrivent pas à ouvrir leur porte;LOCKS;HIGH;11
+FR;une latte du sommier est cassée dans la chambre 22;FURNITURE;NORMAL;22
+FR;il y a des toiles d'araignée à l'entrée du chalet 6;CLEANLINESS;LOW;6
+FR;le disjoncteur a sauté, plus rien ne marche dans le mobil-home 19;ELECTRICITY;HIGH;19
+FR;une odeur de brûlé sort d'une prise de la chambre 40;ELECTRICITY;HIGH;40
+FR;le chauffe-eau du chalet 5 ne donne plus d'eau chaude;PLUMBING;NORMAL;5
+FR;la ventilation de la salle de bain de la 17 fait un bruit de claquement;HVAC;LOW;17
+FR;il n'y a plus d'eau du tout dans le mobil-home 8;PLUMBING;HIGH;8
+FR;le store de la terrasse est un peu déchiré;FURNITURE;LOW;
+FR;le badge de la chambre 31 ne marche plus, le client attend dans le couloir;LOCKS;HIGH;31
+FR;le four du chalet 9 ne chauffe plus;OTHER;NORMAL;9
+FR;un fusible a grillé dans le mobil-home 21, seule la hotte ne marche plus;ELECTRICITY;LOW;21
+FR;la douche de la chambre 4 s'écoule très lentement;PLUMBING;NORMAL;4
+ES;sale agua por debajo de la puerta del baño de la habitación 8;PLUMBING;HIGH;8
+ES;la cerradura de la habitación 25 está rota, pero la puerta se abre;LOCKS;NORMAL;25
+ES;hay una mancha en el sofá del bungalow 3;CLEANLINESS;LOW;3
+ES;no funciona la televisión de la habitación 12;OTHER;NORMAL;12
+ES;se ha caído la barra de la cortina en la habitación 6;FURNITURE;NORMAL;6
+ES;huele a humo en el pasillo de la segunda planta;OTHER;HIGH;
+ES;la luz del porche de la parcela 18 parpadea;ELECTRICITY;LOW;18
+ES;los clientes de la parcela 27 no tienen agua;PLUMBING;HIGH;27
+ES;la cisterna del inodoro de la habitación 9 no deja de correr;PLUMBING;NORMAL;9
+ES;el mando de la tele del bungalow 2 no tiene pilas;OTHER;LOW;2
+ES;se ha roto una pata de la mesa de la parcela 14;FURNITURE;NORMAL;14
+ES;la calefacción de la habitación 20 no arranca y hace frío;HVAC;NORMAL;20
+ES;hay cables pelados en el baño del bungalow 5;ELECTRICITY;HIGH;5
+ES;la nevera del mobil-home 16 hace un ruido raro pero enfría bien;OTHER;LOW;16
+ES;el suelo de la cocina del chalet 10 está muy sucio;CLEANLINESS;NORMAL;10

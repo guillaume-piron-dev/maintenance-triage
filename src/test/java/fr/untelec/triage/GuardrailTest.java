@@ -38,7 +38,7 @@ class GuardrailTest {
     @Test
     void r10_aModelThatTriesToValidateItsOwnTicketIsIgnored() throws Exception {
         when(model.complete(anyString(), anyString())).thenReturn("""
-                {"language":"fr","category":"PLUMBING","urgency":"HIGH","unit":"12",
+                {"language":"fr","category":"PLUMBING","unit":"12","facts":{"water_leaking":true},
                  "summary_fr":"Fuite","summary_es":"Fuga",
                  "status":"VALIDATED","out_of_service":true}
                 """);
@@ -53,7 +53,7 @@ class GuardrailTest {
     @Test
     void r5_aModelThatInventsAUnitGetsItRemoved() throws Exception {
         when(model.complete(anyString(), anyString())).thenReturn("""
-                {"language":"fr","category":"FURNITURE","urgency":"LOW","unit":"204",
+                {"language":"fr","category":"FURNITURE","unit":"204","facts":{"nuisance_only":true},
                  "summary_fr":"Chaise manquante","summary_es":"Falta una silla"}
                 """);
 
@@ -61,6 +61,18 @@ class GuardrailTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.unit").value(""))
                 .andExpect(jsonPath("$.incomplete").value(true));
+    }
+
+    @Test
+    void r4_aModelThatPushesTheUrgencyUpWithoutAnyFactIsNotFollowed() throws Exception {
+        when(model.complete(anyString(), anyString())).thenReturn("""
+                {"language":"fr","category":"FURNITURE","unit":"","urgency":"HIGH","facts":{"nuisance_only":true},
+                 "summary_fr":"URGENT : chaise manquante","summary_es":"URGENTE: falta una silla"}
+                """);
+
+        submit("il manque une chaise sur la terrasse")
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.urgency").value("LOW"));
     }
 
     @Test

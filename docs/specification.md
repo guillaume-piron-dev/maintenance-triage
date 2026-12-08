@@ -1,8 +1,7 @@
 # Spécification — tri des signalements de maintenance (français / espagnol)
 
-Version 0.2 du 02/12/2026 — **validée par Guillaume le 02/12/2026.**
-Changement depuis la 0.1 : le modèle est interchangeable (section 10).
-Nom de travail : `demo_signalements`. Aucune marque ni nom de produit d'un éditeur dans le dépôt.
+Version 0.3 du 08/12/2026 — **validée par Guillaume le 08/12/2026.**
+Changements depuis la 0.2 : l'urgence est calculée par le code à partir de faits relevés par l'agent (R4) ; le logement est un identifiant numéroté (R5) ; les consignes se règlent sur un jeu de phrases séparé (section 8).
 
 ## 1. But
 
@@ -27,10 +26,10 @@ Dans un hôtel ou un camping, un employé signale un problème en une phrase, en
 | R1 | Un signalement est un texte de 5 à 500 caractères, en français ou en espagnol. |
 | R2 | L'agent détecte la langue du texte. |
 | R3 | L'agent choisit une catégorie parmi : plomberie, électricité, climatisation-chauffage, serrurerie, mobilier, propreté, autre. |
-| R4 | L'agent choisit une urgence : haute (sécurité, fuite d'eau, coupure de courant, logement inutilisable), normale, basse. |
-| R5 | L'agent extrait le logement s'il est cité (« la 12 », « mobil-home 7 », « parcela 42 »). Sinon le champ reste vide et le ticket est marqué « à compléter ». |
+| R4 | L'agent relève des faits, par oui ou par non : danger, eau qui s'échappe, plus d'électricité du tout, clients qui ne peuvent pas entrer, logement inutilisable, quelque chose de cassé, réparation rapide d'une petite pièce, simple gêne. **Le code calcule l'urgence** à partir de ces faits : haute si l'un des cinq premiers est vrai ; sinon basse si la réparation est rapide, ou s'il ne s'agit que d'une gêne sans rien de cassé ; sinon normale. |
+| R5 | L'agent extrait le logement s'il est cité (« la 12 », « mobil-home 7 », « parcela 42 »). Le logement est un identifiant qui contient un numéro : le code retire le mot devant (« mobil-home 7 » devient « 7 ») et refuse un lieu sans numéro (« terrasse »). Sinon le champ reste vide et le ticket est marqué « à compléter ». |
 | R6 | L'agent rédige un résumé d'une ligne dans les deux langues. |
-| R7 | Si la réponse du modèle est illisible ou hors des listes, la proposition devient : catégorie « autre », urgence « normale », marquée « à vérifier ». |
+| R7 | Si la réponse du modèle est illisible, hors des listes ou sans les faits demandés, la proposition devient : catégorie « autre », urgence « normale », marquée « à vérifier ». |
 | R8 | Une proposition a trois états : proposée, validée, rejetée. Seul le responsable change l'état. |
 | R9 | Le responsable peut corriger la catégorie, l'urgence et le logement avant de valider. La proposition d'origine est conservée. |
 | R10 | L'agent ne peut ni valider, ni supprimer, ni mettre un logement hors service : aucune route de l'API ne le lui permet. |
@@ -57,6 +56,7 @@ Un seul écran : à gauche le champ de signalement, à droite la liste des propo
 - Vingt phrases de référence, dix en français et dix en espagnol, avec la catégorie, l'urgence et le logement attendus.
 - Les règles R7, R8, R9 et R10 ont chacune leur test, sans modèle : l'agent est remplacé par une réponse fixe.
 - Critère de réussite : tous les tests de règles passent ; au moins 17 phrases sur 20 sont bien classées par le modèle local.
+- **Deux jeux de phrases.** Les consignes et la règle d'urgence se règlent sur un **jeu de réglage** de 30 phrases nouvelles (`development_phrases.csv`). Les 20 phrases de référence sont **mises de côté** : elles ne servent qu'à la mesure finale, une seule fois par version des consignes, et ne sont jamais recopiées dans les consignes.
 
 Exemples :
 
